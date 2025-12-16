@@ -10,18 +10,11 @@ export const configSchema = z.object({
         .describe('Hugging Face API 토큰 (이미지 생성 기능에 필요)')
 })
 
-// 설정 타입
-type Config = z.infer<typeof configSchema>
-
-// 서버 정보
-const serverName = 'my-mcp-server'
-const serverVersion = '1.0.0'
-
 // Smithery 배포를 위한 createServer 함수
-export default function createServer({ config = {} }: { config?: Config } = {}) {
+export default function createServer({ config }: { config: z.infer<typeof configSchema> } = { config: {} }) {
     const server = new McpServer({
-        name: serverName,
-        version: serverVersion
+        name: 'my-mcp-server',
+        version: '1.0.0'
     })
 
     // 인사말 도구

@@ -144,3 +144,6 @@ build/
 
 # Cursor IDE config (contains API keys)
 .cursor/
+
+# Smithery build output
+.smithery/
